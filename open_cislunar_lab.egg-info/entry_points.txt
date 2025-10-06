@@ -1,0 +1,4 @@
+[console_scripts]
+cislunar = sim.cli:app
+refuelkit-emulator = refuelkit.emulator.api:main
+risktool = risk.cli:app

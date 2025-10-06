@@ -1,0 +1,17 @@
+pydantic>=2.7
+numpy>=1.26
+pandas>=2.2
+scipy>=1.12
+networkx>=3.3
+typer>=0.12
+rich>=13.7
+jsonschema>=4.21
+pyyaml>=6.0.1
+poliastro==0.16.3
+
+[dev]
+pytest>=8
+pre-commit>=3.7
+ruff>=0.6.9
+black>=24.8
+mypy>=1.10

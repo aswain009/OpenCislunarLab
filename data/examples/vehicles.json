@@ -1,0 +1,25 @@
+[
+  {
+    "id": "tug-chem-001",
+    "name": "NRHO Tug A",
+    "propulsion": { "type": "chemical", "isp_s": 450, "thrust_kN": 100 },
+    "dry_mass_kg": 2500,
+    "tankage": [
+      { "name": "LH2", "capacity_kg": 1500 },
+      { "name": "LOX", "capacity_kg": 8000 }
+    ],
+    "max_payload_kg": 3000,
+    "mix_ratio_lox_to_lh2": 5.8,
+    "max_burn_time_s": 1200,
+    "interfaces": ["RefuelKit-v0.1"]
+  },
+  {
+    "id": "tug-elec-001",
+    "name": "LEO Electric Tug",
+    "propulsion": { "type": "electric", "isp_s": 2000, "thrust_kN": 0.8 },
+    "dry_mass_kg": 1800,
+    "tankage": [{ "name": "Xe", "capacity_kg": 3000 }],
+    "max_payload_kg": 1500,
+    "interfaces": ["RefuelKit-v0.1"]
+  }
+]

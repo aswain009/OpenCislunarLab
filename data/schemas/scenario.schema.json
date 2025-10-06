@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario",
+  "type": "object",
+  "required": ["version", "start_epoch_utc", "duration_days", "assumptions", "network"],
+  "properties": {
+    "version": {"type": "string"},
+    "start_epoch_utc": {"type": "string", "format": "date-time"},
+    "duration_days": {"type": "number", "minimum": 0},
+    "assumptions": {
+      "type": "object",
+      "properties": {
+        "fuel_cost_usd_per_kg": {"type": "number", "minimum": 0},
+        "launch_cost_usd_per_kg_to_LEO": {"type": "number", "minimum": 0},
+        "electricity_cost_usd_per_kWh": {"type": "number", "minimum": 0},
+        "impulsive_default": { "type": "boolean", "default": true },
+        "burn_time_limit_s": { "type": "number", "minimum": 0 },
+        "thrust_to_mass_min": { "type": "number", "minimum": 0 }
+      }
+    },
+    "propellant_properties": {
+      "type": "object",
+      "properties": {
+        "LH2": {
+          "type": "object",
+          "properties": {
+            "boil_off_rate_per_day": {"type": "number", "minimum": 0},
+            "zero_boil_off_power_kW_per_kg": {"type": "number", "minimum": 0},
+            "tank_insulation_factor": {"type": "number", "minimum": 0}
+          }
+        },
+        "LOX": {
+          "type": "object",
+          "properties": {
+            "boil_off_rate_per_day": {"type": "number", "minimum": 0},
+            "zero_boil_off_power_kW_per_kg": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "required": ["vehicles", "depots", "resource_bodies", "routes"],
+      "properties": {
+        "vehicles": {"type": "array"},
+        "depots": {"type": "array"},
+        "resource_bodies": {"type": "array"},
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "delta_v_m_s"],
+            "properties": {
+              "from": {"type": "string"},
+              "to": {"type": "string"},
+              "delta_v_m_s": {"type": "number", "minimum": 0},
+              "transfer_windows": {
+                "type": "object",
+                "properties": {
+                  "optimal_frequency_days": {"type": "number", "minimum": 0},
+                  "window_duration_days": {"type": "number", "minimum": 0},
+                  "delta_v_penalty_outside_window": {"type": "number", "minimum": 1}
+                }
+              }
+            }
+          }
+        },
+        "tug_operations": {
+          "type": "object",
+          "properties": {
+            "fleet_assignment": {
+              "type": "object",
+              "properties": {
+                "vehicle_availability": {"type": "number", "minimum": 0, "maximum": 1},
+                "turnaround_time_hours": {"type": "number", "minimum": 0},
+                "maximum_consecutive_missions": {"type": "number", "minimum": 0}
+              }
+            },
+            "route_optimization": {
+              "type": "object",
+              "properties": {
+                "multi_stop_efficiency": {"type": "number", "minimum": 0, "maximum": 1},
+                "deadhead_penalty": {"type": "number", "minimum": 1}
+              }
+            }
+          }
+        }
+      }
+    },
+    "payloads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mass_kg", "origin", "destination"],
+        "properties": {
+          "id": {"type": "string"},
+          "mass_kg": {"type": "number", "minimum": 0},
+          "origin": {"type": "string"},
+          "destination": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResourceBody",
+  "type": "object",
+  "required": ["id", "type", "name", "resource_grade_wt_pct", "duty_cycle", "environment"],
+  "properties": {
+    "id": {"type": "string"},
+    "type": {"type": "string", "enum": ["lunar_site", "nea"]},
+    "name": {"type": "string"},
+    "resource_grade_wt_pct": {"type": "number", "minimum": 0, "maximum": 100},
+    "duty_cycle": {
+      "type": "object",
+      "required": ["illumination_pct", "ops_uptime_pct"],
+      "properties": {
+        "illumination_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "ops_uptime_pct": {"type": "number", "minimum": 0, "maximum": 100}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "temp_range_K": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "dust_risk": {"type": "string", "enum": ["low", "medium", "high"]}
+      }
+    },
+    "extraction_efficiency_pct": {"type": "number", "minimum": 0, "maximum": 100}
+  }
+}

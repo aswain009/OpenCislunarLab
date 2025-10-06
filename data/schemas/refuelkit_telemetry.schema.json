@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RefuelKitTelemetry",
+  "type": "object",
+  "required": ["type", "ts", "state", "cumulative_kg"],
+  "properties": {
+    "type": {"type": "string", "enum": ["flow_update", "stop_flow", "abort", "fault"]},
+    "ts": {"type": "string", "format": "date-time"},
+    "state": {"type": "string", "enum": ["idle", "docked", "pressurizing", "flowing", "venting", "fault"]},
+    "mass_flow_kg_s": {"type": "number", "minimum": 0},
+    "cumulative_kg": {"type": "number", "minimum": 0},
+    "pressures_bar": {"type": "object"},
+    "temperatures_K": {"type": "object"},
+    "alarms": {"type": "array", "items": {"type": "string"}}
+  }
+}

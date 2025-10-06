@@ -1,0 +1,11 @@
+[
+  {
+    "id": "shackleton-rim",
+    "type": "lunar_site",
+    "name": "Shackleton Rim",
+    "resource_grade_wt_pct": 3.0,
+    "duty_cycle": {"illumination_pct": 60.0, "ops_uptime_pct": 85.0},
+    "environment": {"temp_range_K": [40, 350], "dust_risk": "high"},
+    "extraction_efficiency_pct": 35.0
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vehicle",
+  "type": "object",
+  "required": ["id", "name", "propulsion", "dry_mass_kg", "tankage", "max_payload_kg"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "propulsion": {
+      "type": "object",
+      "required": ["type", "isp_s", "thrust_kN"],
+      "properties": {
+        "type": {"type": "string", "enum": ["chemical", "electric", "ntr"]},
+        "isp_s": {"type": "number", "minimum": 1},
+        "thrust_kN": {"type": "number", "minimum": 0}
+      }
+    },
+    "dry_mass_kg": {"type": "number", "minimum": 0},
+    "tankage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "capacity_kg"],
+        "properties": {
+          "name": {"type": "string", "enum": ["LH2", "LOX", "MMH", "NTO", "Xe"]},
+          "capacity_kg": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "max_payload_kg": {"type": "number", "minimum": 0},
+    "mix_ratio_lox_to_lh2": {"type": "number", "minimum": 0},
+    "max_burn_time_s": { "type": "number", "minimum": 0 },
+    "interfaces": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^RefuelKit-v0\\.1$"}
+    }
+  }
+}

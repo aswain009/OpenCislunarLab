@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssemblyCorridor",
+  "type": "object",
+  "required": ["name", "frame", "time_window", "keepout_volumes"],
+  "properties": {
+    "name": {"type": "string"},
+    "frame": {"type": "string", "enum": ["GEO", "LEO", "NRHO"]},
+    "time_window": {
+      "type": "object",
+      "required": ["start_utc", "end_utc"],
+      "properties": {
+        "start_utc": {"type": "string", "format": "date-time"},
+        "end_utc": {"type": "string", "format": "date-time"}
+      }
+    },
+    "keepout_volumes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "center", "radii"],
+        "properties": {
+          "type": {"type": "string", "enum": ["box", "ellipsoid"]},
+          "center": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+          "radii": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+        }
+      }
+    }
+  }
+}

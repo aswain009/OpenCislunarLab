@@ -1,0 +1,29 @@
+[
+  {
+    "id": "depot-leo-01",
+    "name": "LEO Depot 01",
+    "location": "LEO",
+    "storage": [
+      { "propellant": "LH2", "capacity_kg": 50000 },
+      { "propellant": "LOX", "capacity_kg": 200000 }
+    ],
+    "boiloff_rate_per_day": 0.002,
+    "throughput_kg_per_day": 2000,
+    "price_usd_per_kg": 1000,
+    "allow_origin_refuel": false,
+    "interfaces": ["RefuelKit-v0.1"]
+  },
+  {
+    "id": "depot-nrho-01",
+    "name": "NRHO Depot 01",
+    "location": "NRHO",
+    "storage": [
+      { "propellant": "LH2", "capacity_kg": 30000 },
+      { "propellant": "LOX", "capacity_kg": 120000 }
+    ],
+    "boiloff_rate_per_day": 0.002,
+    "throughput_kg_per_day": 1500,
+    "price_usd_per_kg": 50,
+    "interfaces": ["RefuelKit-v0.1"]
+  }
+]

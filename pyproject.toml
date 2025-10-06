@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-cislunar-lab"
+version = "0.1.0"
+description = "Open tools for cislunar logistics, ISRU economics, refueling standards, and assembly risk."
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "scipy>=1.12",
+  "networkx>=3.3",
+  "typer>=0.12",
+  "rich>=13.7",
+  "jsonschema>=4.21",
+  "pyyaml>=6.0.1",
+  "poliastro==0.16.3"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pre-commit>=3.7", "ruff>=0.6.9", "black>=24.8", "mypy>=1.10"]
+
+[project.scripts]
+cislunar = "sim.cli:app"
+risktool = "risk.cli:app"
+refuelkit-emulator = "refuelkit.emulator.api:main"
+
+# ---- setuptools config: pick only our code packages, exclude data/ ----
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["sim*", "isru*", "risk*", "refuelkit*"]
+exclude = ["data*", "tests*", "*/tests*"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[tool.poetry]
+package-mode = false

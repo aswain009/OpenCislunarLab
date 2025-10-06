@@ -1,0 +1,2 @@
+norad_id,name,epoch_utc,a_km,e,i_deg,raan_deg,argp_deg,M_deg,area_m2,mass_kg,cd,operator
+12345,SAT-A,2025-10-02T00:00:00Z,42164,0.0001,0.05,120.0,0.0,10.0,8,1000,2.2,DemoOps

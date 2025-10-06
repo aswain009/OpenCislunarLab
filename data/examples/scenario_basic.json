@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "start_epoch_utc": "2025-10-02T00:00:00Z",
+  "duration_days": 30,
+  "assumptions": {
+    "fuel_cost_usd_per_kg": 2.0,
+    "launch_cost_usd_per_kg_to_LEO": 1000.0,
+    "electricity_cost_usd_per_kWh": 0.05
+  },
+  "network": {
+    "vehicles": [],
+    "depots": [],
+    "resource_bodies": [],
+    "routes": [
+      { "from": "LEO",  "to": "NRHO", "delta_v_m_s": 3950 },
+      { "from": "NRHO", "to": "EML1", "delta_v_m_s": 500  },
+      { "from": "LEO",  "to": "EML1", "delta_v_m_s": 3800 },
+      { "from": "LEO",  "to": "GEO",  "delta_v_m_s": 3950 }
+    ]
+  },
+  "payloads": [
+    {"id": "p1", "mass_kg": 1000, "origin": "LEO", "destination": "NRHO"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RefuelKitHandshake",
+  "type": "object",
+  "required": ["type", "session_id", "interface_version", "provider_id", "consumer_id", "capabilities"],
+  "properties": {
+    "type": {"type": "string", "enum": ["announce", "request_dock", "confirm_dock"]},
+    "session_id": {"type": "string"},
+    "interface_version": {"type": "string", "pattern": "^RefuelKit-v0\\.1$"},
+    "provider_id": {"type": "string"},
+    "consumer_id": {"type": "string"},
+    "capabilities": {
+      "type": "object",
+      "required": ["fluids", "max_mass_flow_kg_s", "max_pressure_bar"],
+      "properties": {
+        "fluids": {"type": "array", "items": {"type": "string", "enum": ["LH2", "LOX", "MMH", "NTO", "Xe"]}},
+        "max_mass_flow_kg_s": {"type": "number", "minimum": 0},
+        "max_pressure_bar": {"type": "number", "minimum": 0}
+      }
+    },
+    "safety_interlocks": {"type": "array", "items": {"type": "string"}}
+  }
+}

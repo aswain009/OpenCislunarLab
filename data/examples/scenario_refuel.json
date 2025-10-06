@@ -1,0 +1,97 @@
+{
+  "version": "0.1",
+  "start_epoch_utc": "2025-10-02T00:00:00Z",
+  "duration_days": 30,
+  "assumptions": {
+    "launch_cost_usd_per_kg_to_LEO": 1000,
+    "fuel_cost_usd_per_kg": 2,
+    "electricity_cost_usd_per_kWh": 0.05,
+    "impulsive_default": true,
+    "burn_time_limit_s": 1200
+  },
+  "propellant_properties": {
+    "LH2": {
+      "boil_off_rate_per_day": 0.02,
+      "zero_boil_off_power_kW_per_kg": 0.1,
+      "tank_insulation_factor": 0.8
+    },
+    "LOX": {
+      "boil_off_rate_per_day": 0.005,
+      "zero_boil_off_power_kW_per_kg": 0.05
+    }
+  },
+  "network": {
+    "vehicles": [],
+    "depots": [
+      {
+        "id": "depot-nrho-01",
+        "name": "NRHO Depot 01",
+        "location": "NRHO",
+        "storage": [
+          {"propellant": "LH2", "capacity_kg": 30000},
+          {"propellant": "LOX", "capacity_kg": 120000}
+        ],
+        "boiloff_rate_per_day": 0.002,
+        "throughput_kg_per_day": 1500,
+        "services": {
+          "refueling": {
+            "max_simultaneous_vehicles": 2,
+            "service_time_hours": 8,
+            "queue_capacity": 5
+          },
+          "maintenance": {
+            "scheduled_downtime_hours_per_month": 24,
+            "unscheduled_failure_rate": 0.001
+          }
+        }
+      }
+    ],
+    "resource_bodies": [],
+    "routes": [
+      {
+        "from": "LEO",
+        "to": "NRHO",
+        "delta_v_m_s": 3950,
+        "transfer_windows": {
+          "optimal_frequency_days": 14,
+          "window_duration_days": 3,
+          "delta_v_penalty_outside_window": 1.2
+        }
+      },
+      {
+        "from": "NRHO",
+        "to": "EML1",
+        "delta_v_m_s": 500,
+        "transfer_windows": {
+          "optimal_frequency_days": 30,
+          "window_duration_days": 5,
+          "delta_v_penalty_outside_window": 1.1
+        }
+      },
+      {
+        "from": "LEO",
+        "to": "EML1",
+        "delta_v_m_s": 3800
+      },
+      {
+        "from": "LEO",
+        "to": "GEO",
+        "delta_v_m_s": 3950
+      }
+    ],
+    "tug_operations": {
+      "fleet_assignment": {
+        "vehicle_availability": 0.85,
+        "turnaround_time_hours": 12,
+        "maximum_consecutive_missions": 5
+      },
+      "route_optimization": {
+        "multi_stop_efficiency": 0.95,
+        "deadhead_penalty": 1.3
+      }
+    }
+  },
+  "payloads": [
+    { "id": "p2", "mass_kg": 1000, "origin": "LEO", "destination": "GEO" }
+  ]
+}

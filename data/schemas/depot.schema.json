@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Depot",
+  "type": "object",
+  "required": ["id", "name", "location", "storage", "boiloff_rate_per_day"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "location": {"type": "string", "enum": ["LEO", "GEO", "NRHO", "EML1", "EML2"]},
+    "storage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["propellant", "capacity_kg"],
+        "properties": {
+          "propellant": {"type": "string", "enum": ["LH2", "LOX", "MMH", "NTO", "Xe"]},
+          "capacity_kg": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "boiloff_rate_per_day": {"type": "number", "minimum": 0},
+    "zero_boiloff": {"type": "boolean", "default": false},
+    "power_input_kW": {"type": "number", "minimum": 0},
+    "throughput_kg_per_day": {"type": "number", "minimum": 0},
+    "interfaces": {"type": "array", "items": {"type": "string"}},
+    "price_usd_per_kg": { "type": "number", "minimum": 0 },
+    "allow_origin_refuel": { "type": "boolean", "default": false },
+    "inventory_kg": { "type": "number", "minimum": 0 },
+    "services": {
+      "type": "object",
+      "properties": {
+        "refueling": {
+          "type": "object",
+          "properties": {
+            "max_simultaneous_vehicles": {"type": "number", "minimum": 0},
+            "service_time_hours": {"type": "number", "minimum": 0},
+            "queue_capacity": {"type": "number", "minimum": 0}
+          }
+        },
+        "maintenance": {
+          "type": "object",
+          "properties": {
+            "scheduled_downtime_hours_per_month": {"type": "number", "minimum": 0},
+            "unscheduled_failure_rate": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}
